@@ -51,6 +51,11 @@ struct GeneralSettings: View {
             AppearanceSection(appName: "ExpansionLens") { SyncEngine.shared.settingChanged(AppAppearance.key) }
             Section("Where ExpansionLens appears") {
                 Toggle("Show in Dock", isOn: $presence.showInDock)
+                if !presence.showInDock {
+                    Text(AppPresence.dockNote)
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Toggle("Show in menu bar", isOn: $presence.showInMenuBar)
                 Toggle("Put in ToolHUD’s menu while ToolHUD is running", isOn: $hub.foldIntoToolHUD)
                     .help("ToolHUD shows this menu as a submenu of its own, and ExpansionLens’s icon leaves the menu bar until ToolHUD quits.")

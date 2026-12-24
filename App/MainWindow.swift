@@ -26,6 +26,7 @@ final class MainWindow: NSObject, NSWindowDelegate {
         }
         if let section { model.section = section }
         AppActivity.touch()
+        AppPresence.willShowWindow()
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
     }
